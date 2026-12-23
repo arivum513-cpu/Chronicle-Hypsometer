@@ -16,6 +16,8 @@ let timeLeft = 60;
 let target = 3;
 let progress = 0;
 let activations = 0;
+let conveyorDirection = 1;
+let conveyorOffset = 0;
 let running = false;
 let gameOver = false;
 let timerInterval;
@@ -78,8 +80,9 @@ function drawMachine() {
     ctx.fillStyle = "#e8bd70";
 
     for (let x = 10; x < 850; x += 45) {
-        ctx.fillRect(x, 403, 25, 5);
-    }
+    let beltX = (x + conveyorOffset) % 850;
+    ctx.fillRect(beltX, 403, 25, 5);
+}
 
     // Barometric tube
     ctx.fillStyle = "#b8e1dc";
@@ -132,6 +135,7 @@ function drawParticles() {
 
 function update() {
     if (!running) return;
+    conveyorOffset = (conveyorOffset + 2 * conveyorDirection + 45) % 45;
 
     if (keys["ArrowLeft"] || keys["a"]) player.x -= player.speed;
     if (keys["ArrowRight"] || keys["d"]) player.x += player.speed;
@@ -194,9 +198,9 @@ function boilTube() {
 
     // Every third activation reverses conveyor
     if (activations % 3 === 0) {
-        message.textContent = "⚠️ Conveyor direction reversed!";
-    }
-
+    conveyorDirection *= -1;
+    message.textContent = "⚠️ Conveyor direction reversed!";
+}
     scoreText.textContent = score;
     progressText.textContent = progress+"/"+target;
 
