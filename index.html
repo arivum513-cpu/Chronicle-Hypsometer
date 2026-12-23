@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicle Hypsometer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+
+        <h1>📜 Chronicle Hypsometer</h1>
+        <p class="subtitle">Master the Ancient Elevation Machine!</p>
+
+        <div class="hud">
+            <div>Level: <span id="level">1</span></div>
+            <div>Score: <span id="score">0</span></div>
+            <div>Time: <span id="timer">60</span></div>
+            <div>Elevation: <span id="progress">0/3</span></div>
+        </div>
+
+        <canvas id="gameCanvas" width="850" height="480"></canvas>
+
+        <div class="controls">
+            <p>← → Move | ↑ ↓ Align | SPACE Boil | R Restart</p>
+        </div>
+
+        <div id="message">Reach the elevation target!</div>
+
+        <button id="startBtn">Start Game</button>
+        <button id="restartBtn">Restart Game</button>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
