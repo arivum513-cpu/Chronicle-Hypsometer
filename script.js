@@ -121,10 +121,13 @@ function drawPlayer() {
 
 function drawInk() {
     inkDrops.forEach(drop => {
+        ctx.shadowColor = "#ff6600";
+        ctx.shadowBlur = 15;
         ctx.fillStyle = "#36251e";
         ctx.beginPath();
         ctx.arc(drop.x, drop.y, drop.size, 0, Math.PI * 2);
         ctx.fill();
+        ctx.shadowBlur = 0;
     });
 }
 
