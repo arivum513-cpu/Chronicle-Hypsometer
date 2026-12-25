@@ -17,6 +17,7 @@ let target = 3;
 let progress = 0;
 let activations = 0;
 let conveyorDirection = 1;
+let conveyorSpeed = 2;
 let conveyorOffset = 0;
 let running = false;
 let gameOver = false;
@@ -36,6 +37,7 @@ let particles = [];
 
 function setupLevel() {
     target = level === 1 ? 3 : 6;
+    conveyorSpeed = level === 2 ? 4 : 2;
     progress = 0;
     activations = 0;
     player.x = 90;
@@ -135,7 +137,7 @@ function drawParticles() {
 
 function update() {
     if (!running) return;
-    conveyorOffset = (conveyorOffset + 2 * conveyorDirection + 45) % 45;
+    conveyorOffset = (conveyorOffset + conveyorSpeed * conveyorDirection + 45) % 45;
 
     if (keys["ArrowLeft"] || keys["a"]) player.x -= player.speed;
     if (keys["ArrowRight"] || keys["d"]) player.x += player.speed;
@@ -144,7 +146,15 @@ function update() {
 
     player.x = Math.max(0, Math.min(815, player.x));
     player.y = Math.max(55, Math.min(355, player.y));
-
+// Move ink drops in Level 2
+if (level === 2) {
+    inkDrops.forEach(drop => {
+        drop.x += 1;
+        if (drop.x > 830) {
+            drop.x = 20;
+        }
+    });
+}
     // Ink collision
     for (const drop of inkDrops) {
         const dx = player.x + 17 - drop.x;
