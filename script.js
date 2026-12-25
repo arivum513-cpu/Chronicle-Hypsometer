@@ -111,9 +111,11 @@ function drawMachine() {
 }
 
 function drawPlayer() {
+    ctx.shadowColor = "#ffcc66";
+    ctx.shadowBlur = 15;
     ctx.fillStyle = "#713d24";
     ctx.fillRect(player.x, player.y, player.width, player.height);
-
+ctx.shadowBlur = 0;
     ctx.fillStyle = "#f5d28b";
     ctx.font = "25px Arial";
     ctx.fillText("♟", player.x + 3, player.y + 27);
