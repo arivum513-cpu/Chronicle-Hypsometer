@@ -153,6 +153,7 @@ if (level === 2) {
 
         if (drop.x > 830 || drop.x < 20) {
             drop.direction *= -1;
+            drop.speed = Math.floor(Math.random() * 3) + 2; // Random speed betwe
         }
     });
 }
