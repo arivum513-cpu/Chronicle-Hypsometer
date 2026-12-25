@@ -202,6 +202,10 @@ function boilTube() {
     }
 
     progress++;
+    if (level === 2) {
+        timeLeft += 2;
+        timerText.textContent = timeLeft;
+    }
     score += level === 2 ? 20 : 10;
     activations++;
 
