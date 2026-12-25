@@ -46,9 +46,9 @@ function setupLevel() {
     inkDrops = level === 1
         ? [{ x: 400, y: 345, size: 22 }]
         : [
-            { x: 300, y: 345, size: 22 },
-            { x: 580, y: 210, size: 25 },
-            { x: 730, y: 350, size: 20 }
+           { x: 300, y: 345, size: 22, direction: 1 },
+{ x: 580, y: 210, size: 25, direction: -1 },
+{ x: 730, y: 350, size: 20, direction: 1 }
         ];
 
     progressText.textContent="0/"+target;
@@ -149,9 +149,10 @@ function update() {
 // Move ink drops in Level 2
 if (level === 2) {
     inkDrops.forEach(drop => {
-        drop.x += 1;
-        if (drop.x > 830) {
-            drop.x = 20;
+        drop.x += drop.direction * 2;
+
+        if (drop.x > 830 || drop.x < 20) {
+            drop.direction *= -1;
         }
     });
 }
