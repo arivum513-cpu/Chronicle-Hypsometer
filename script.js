@@ -202,7 +202,7 @@ function boilTube() {
     }
 
     progress++;
-    score += 10;
+    score += level === 2 ? 20 : 10;
     activations++;
 
     particles.push(
