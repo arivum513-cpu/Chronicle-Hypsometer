@@ -136,14 +136,17 @@ function drawInk() {
         ctx.shadowBlur = 0;
     });
 }
-
 function drawParticles() {
     particles.forEach(p => {
-        ctx.fillStyle = "#c28a3c";
+        ctx.shadowColor = level === 2 ? "#ffd700" : "#c28a3c";
+        ctx.shadowBlur = level === 2 ? 20 : 5;
+
+        ctx.fillStyle = level === 2 ? "#fff2a6" : "#c28a3c";
         ctx.fillRect(p.x, p.y, 5, 5);
+
+        ctx.shadowBlur = 0;
     });
 }
-
 function update() {
     if (!running) return;
     conveyorOffset = (conveyorOffset + conveyorSpeed * conveyorDirection + 45) % 45;
