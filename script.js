@@ -105,9 +105,13 @@ ctx.shadowBlur = 0;
     ctx.strokeRect(380, 100, 75, 190);
 
     // Water inside tube
-    ctx.fillStyle = "#55a9c0";
-    ctx.fillRect(386, 220, 63, 64);
+    ctx.shadowColor = level === 2 ? "#ffd700" : "#55a9c0";
+ctx.shadowBlur = level === 2 ? 20 : 0;
 
+ctx.fillStyle = level === 2 ? "#FFD700" : "#55a9c0";
+ctx.fillRect(386, 220, 63, 64);
+
+ctx.shadowBlur = 0;
     ctx.fillStyle = "#fff2c9";
     ctx.font = "16px Georgia";
     ctx.fillText("BOILING TUBE", 365, 85);
