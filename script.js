@@ -88,8 +88,13 @@ function drawMachine() {
 }
 
     // Barometric tube
-    ctx.fillStyle = "#b8e1dc";
-    ctx.fillRect(380, 100, 75, 190);
+    ctx.shadowColor = level === 2 ? "#ffd700" : "#b8e1dc";
+ctx.shadowBlur = level === 2 ? 25 : 5;
+
+ctx.fillStyle = level === 2 ? "#ffe28a" : "#b8e1dc";
+ctx.fillRect(380, 100, 75, 190);
+
+ctx.shadowBlur = 0;
 
     ctx.strokeStyle = "#754c28";
     ctx.lineWidth = 5;
