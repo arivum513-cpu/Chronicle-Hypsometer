@@ -77,9 +77,13 @@ function drawBackground() {
 
 function drawMachine() {
     // Conveyor belt
-    ctx.fillStyle = "#76502f";
-    ctx.fillRect(0, 395, 850, 35);
+    ctx.shadowColor = level === 2 ? "#ffd700" : "#76502f";
+ctx.shadowBlur = level === 2 ? 20 : 0;
 
+ctx.fillStyle = level === 2 ? "#b8860b" : "#76502f";
+ctx.fillRect(0, 395, 850, 35);
+
+ctx.shadowBlur = 0;
     ctx.fillStyle = "#e8bd70";
 
     for (let x = 10; x < 850; x += 45) {
