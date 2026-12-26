@@ -28,7 +28,7 @@ const player = {
     y: 350,
     width: 35,
     height: 35,
-    speed: 5
+    speed: 7
 };
 
 let keys = {};
@@ -40,6 +40,7 @@ function setupLevel() {
     conveyorSpeed = level === 2 ? 4 : 2;
     progress = 0;
     activations = 0;
+    player.speed = level === 2 ? 7 : 5;
     player.x = 90;
     player.y = 350;
 
