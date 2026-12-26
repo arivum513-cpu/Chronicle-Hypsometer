@@ -187,6 +187,11 @@ function draw() {
     drawInk();
     drawParticles();
     drawPlayer();
+
+    if (level === 2 && timeLeft <= 10 && Math.floor(Date.now() / 300) % 2 === 0) {
+        ctx.fillStyle = "rgba(255, 0, 0, 0.15)";
+        ctx.fillRect(0, 0, 850, 480);
+    }
 }
 
 function boilTube() {
