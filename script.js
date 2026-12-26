@@ -215,7 +215,11 @@ function boilTube() {
         { x: 440, y: 210 }
     );
 
+    if (level === 2 && timeLeft <= 10) {
+    message.textContent = "⚠️ Hurry! Only " + timeLeft + " seconds left!";
+} else {
     message.textContent = "Elevation measured successfully!";
+}
 
     // Every third activation reverses conveyor
     if (activations % 3 === 0) {
@@ -248,6 +252,9 @@ function startTimer() {
 
         timeLeft--;
         timerText.textContent = timeLeft;
+        if (level === 2 && timeLeft <= 10) {
+    message.textContent = "⚠️ Hurry! Only " + timeLeft + " seconds left!";
+}
 
         if (timeLeft <= 0) {
             endGame(false);
